@@ -36,7 +36,8 @@ for ($i = 1; $i <= 4; $i++) {
 
                 <div class="relative z-10">
                     <div class="flex items-center mb-6 lg:mb-8">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/images/logo.svg'); ?>" alt="<?php bloginfo('name'); ?>" class="h-8 w-auto brightness-0 invert" loading="lazy">
+                        <?php $mer_logo = mer_page_logo(); ?>
+                        <img src="<?php echo esc_url($mer_logo['url']); ?>" alt="<?php echo esc_attr($mer_logo['alt']); ?>" class="h-8 w-auto brightness-0 invert" loading="lazy">
                     </div>
 
                     <span class="text-[#00d084] uppercase tracking-widest text-sm font-bold mb-3 block">

@@ -4,6 +4,31 @@ defined('ABSPATH') || exit;
 $front_page_location = [[['param' => 'page_type', 'operator' => '==', 'value' => 'front_page']]];
 
 /* ==================================================================
+   0. LOGO STRONY (każda podstrona; puste = domyślne logo z motywu)
+================================================================== */
+acf_add_local_field_group([
+    'key'      => 'group_mer_strona_logo',
+    'title'    => '🖼️ Logo strony',
+    'fields'   => [
+        [
+            'key'           => 'field_mer_strona_logo',
+            'label'         => 'Logo w nagłówku i stopce',
+            'name'          => 'strona_logo',
+            'type'          => 'image',
+            'return_format' => 'array',
+            'preview_size'  => 'medium',
+            'mime_types'    => 'png,jpg,jpeg,webp,svg',
+            'instructions'  => 'Logo tylko dla tej podstrony. Zostaw puste, aby pokazać domyślne logo Meritoros. Logo jest wyświetlane w nagłówku (na jasnym tle) i w stopce, gdzie motyw odwraca kolory na biały. Najlepiej PNG lub SVG z przezroczystym tłem, o wysokości ok. 32 px lub większej.',
+        ],
+    ],
+    'location' => [
+        [['param' => 'post_type', 'operator' => '==', 'value' => 'page']],
+    ],
+    'menu_order' => 0,
+    'position'   => 'side',
+]);
+
+/* ==================================================================
    1. NAWIGACJA
 ================================================================== */
 acf_add_local_field_group([

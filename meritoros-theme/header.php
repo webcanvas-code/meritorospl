@@ -39,7 +39,8 @@ $nav_items = mer_get_nav_items();
 
         <!-- Logo -->
         <a href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center shrink-0">
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/images/logo.svg'); ?>" alt="<?php bloginfo('name'); ?>" class="h-8 w-auto block" loading="eager" width="160" height="32">
+            <?php $mer_logo = mer_page_logo(); ?>
+            <img src="<?php echo esc_url($mer_logo['url']); ?>" alt="<?php echo esc_attr($mer_logo['alt']); ?>" class="h-8 w-auto block" loading="eager" width="<?php echo (int) $mer_logo['width']; ?>" height="<?php echo (int) $mer_logo['height']; ?>">
         </a>
 
         <!-- Desktop Nav -->

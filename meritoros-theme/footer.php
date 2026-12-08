@@ -107,7 +107,8 @@ for ($i = 1; $i <= 4; $i++) {
             <!-- Brand column -->
             <div class="col-span-2 md:col-span-3 lg:col-span-1 flex flex-col gap-6">
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/images/logo.svg'); ?>" alt="<?php bloginfo('name'); ?>" class="h-8 w-auto brightness-0 invert" loading="lazy" width="160" height="32">
+                    <?php $mer_logo = mer_page_logo(); ?>
+                    <img src="<?php echo esc_url($mer_logo['url']); ?>" alt="<?php echo esc_attr($mer_logo['alt']); ?>" class="h-8 w-auto brightness-0 invert" loading="lazy" width="<?php echo (int) $mer_logo['width']; ?>" height="<?php echo (int) $mer_logo['height']; ?>">
                 </a>
                 <p class="text-slate-400 text-base font-light leading-relaxed max-w-[250px]">
                     <?php echo mer_esc($tagline); ?>

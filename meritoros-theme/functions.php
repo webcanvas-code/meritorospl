@@ -653,6 +653,45 @@ require_once get_template_directory() . '/inc/security.php';
 require_once get_template_directory() . '/inc/structured-data.php';
 
 /* ------------------------------------------------------------------
+   Logo strony (pole ACF „strona_logo” na każdej podstronie)
+   Zwraca tablicę: url, alt, width, height. Gdy pole puste, domyślne
+   images/logo.svg. Dla tłumaczeń WPML bierze logo z wersji oryginalnej.
+------------------------------------------------------------------ */
+function mer_page_logo(): array {
+    $default = [
+        'url'    => get_template_directory_uri() . '/images/logo.svg',
+        'alt'    => get_bloginfo('name'),
+        'width'  => 160,
+        'height' => 32,
+    ];
+
+    if (!function_exists('get_field') || !is_page()) {
+        return $default;
+    }
+
+    $page_id = get_queried_object_id();
+    $img     = get_field('strona_logo', $page_id);
+
+    if (!$img && function_exists('apply_filters')) {
+        $orig_id = apply_filters('wpml_object_id', $page_id, 'page', true, apply_filters('wpml_default_language', null));
+        if ($orig_id && (int) $orig_id !== (int) $page_id) {
+            $img = get_field('strona_logo', (int) $orig_id);
+        }
+    }
+
+    if (!is_array($img) || empty($img['url'])) {
+        return $default;
+    }
+
+    return [
+        'url'    => $img['url'],
+        'alt'    => $img['alt'] ?: get_bloginfo('name'),
+        'width'  => !empty($img['width'])  ? (int) $img['width']  : 160,
+        'height' => !empty($img['height']) ? (int) $img['height'] : 32,
+    ];
+}
+
+/* ------------------------------------------------------------------
    Custom Post Types
 ------------------------------------------------------------------ */
 require_once get_template_directory() . '/inc/cpt-customer-stories.php';

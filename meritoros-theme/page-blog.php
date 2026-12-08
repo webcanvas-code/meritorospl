@@ -99,7 +99,7 @@ usort($all_posts, function ($a, $b) {
 
     <!-- Decorative circle -->
     <div class="absolute top-0 right-0 w-[480px] h-[480px] rounded-full bg-[#00d084]/10 -translate-y-1/4 translate-x-1/4 pointer-events-none" aria-hidden="true">
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/images/logo.svg'); ?>"
+        <img src="<?php echo esc_url(mer_page_logo()['url']); ?>"
              alt=""
              class="absolute inset-0 m-auto w-48 opacity-10" loading="eager" aria-hidden="true">
     </div>

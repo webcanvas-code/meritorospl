@@ -63,7 +63,7 @@ function mer_sd_organization(): array {
         }
     }
 
-    $logo_url = get_template_directory_uri() . '/images/logo.svg';
+    $logo_url = mer_page_logo()['url'];
 
     $schema = [
         '@context' => 'https://schema.org',
