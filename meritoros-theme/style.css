@@ -325,3 +325,52 @@ li strong, li b {
 }
 .mer-modal-btn:hover { background: #00b870; transform: translateY(-1px); }
 .mer-modal-btn:active { transform: translateY(0); }
+
+/* ==================================================================
+   STRONA BPO — kolory marki „Meritoros usługi biznesowe” (#5C0A5C)
+   Treść strony (main) używa fioletu zamiast zieleni Meritoros.
+   Nagłówek i stopka zostają w kolorach głównej witryny.
+================================================================== */
+.mer-ub-text { color: #5C0A5C; }
+.mer-ub-soft { background-color: #F6E8F4; }
+.mer-ub-chip { background-color: #F6E8F4; color: #2E052E; }
+.mer-ub-btn  { background-color: #5C0A5C; color: #fff; }
+.mer-ub-btn:hover { background-color: #460846; color: #fff; }
+
+/* Sekcje wspólne (historie klientów, blog) — zielone akcenty → fiolet */
+.page-template-page-bpo main .text-\[\#00d084\],
+.page-template-page-bpo main .text-\[\#00b872\] { color: #5C0A5C; }
+.page-template-page-bpo main .bg-\[\#00d084\],
+.page-template-page-bpo main .bg-\[\#48c279\] { background-color: #5C0A5C; }
+.page-template-page-bpo main .hover\:bg-\[\#00b872\]:hover,
+.page-template-page-bpo main .hover\:bg-\[\#00d084\]:hover { background-color: #460846; }
+.page-template-page-bpo main .hover\:text-\[\#00d084\]:hover,
+.page-template-page-bpo main .hover\:text-emerald-700:hover { color: #460846; }
+.page-template-page-bpo main .bg-emerald-50 { background-color: #F6E8F4; }
+.page-template-page-bpo main .text-emerald-200 { color: #E3C4DE; }
+.page-template-page-bpo main .text-emerald-800 { color: #2E052E; }
+.page-template-page-bpo main .border-emerald-500,
+.page-template-page-bpo main .border-\[\#00d084\] { border-color: #5C0A5C; }
+.page-template-page-bpo main h1 strong,
+.page-template-page-bpo main h2 strong,
+.page-template-page-bpo main h3 strong,
+.page-template-page-bpo main p strong,
+.page-template-page-bpo main span strong,
+.page-template-page-bpo main li strong { color: #5C0A5C; }
+/* W hero pogrubiona nazwa marki zostaje ciemna, jak w makiecie */
+#bpo-hero .hero-lead strong { color: #0f172a; font-weight: 700; }
+
+/* Hero BPO = 100vh na komputerach: elementy skalują się do wysokości okna */
+@media (min-width: 1024px) {
+    #bpo-hero { min-height: 100vh; min-height: 100svh; }
+    #bpo-hero .hero-inner { padding-top: clamp(92px, 15vh, 144px); padding-bottom: clamp(16px, 3.5vh, 64px); }
+    #bpo-hero .hero-crumb { margin-bottom: clamp(8px, 2vh, 24px); }
+    #bpo-hero .hero-chip { margin-bottom: clamp(10px, 2.2vh, 24px); }
+    #bpo-hero .hero-title { font-size: clamp(2.25rem, 6.4vh, 3.75rem); margin-bottom: clamp(12px, 2.8vh, 32px); }
+    #bpo-hero .hero-lead { margin-bottom: clamp(16px, 3.6vh, 40px); }
+    #bpo-hero .hero-grid { margin-bottom: clamp(16px, 3.6vh, 48px); }
+    #bpo-hero .hero-photo { aspect-ratio: auto; height: clamp(240px, 50vh, 500px); }
+    #bpo-hero .hero-logos-wrap { padding-top: clamp(12px, 2.6vh, 32px); }
+    #bpo-hero .hero-logos-title { margin-bottom: clamp(8px, 1.8vh, 24px); }
+    #bpo-hero .bpo-hero-logos img { height: clamp(24px, 4.2vh, 40px); }
+}

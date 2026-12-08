@@ -1091,200 +1091,55 @@ acf_add_local_field_group([
 
         // ── TAB: Hero ─────────────────────────────────────────────
         ['key' => 'field_bpo_tab_hero', 'label' => 'Hero', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_hero_title_normal', 'label' => 'Tytuł — czarna część (H1)',  'name' => 'bpo_hero_title_normal', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Rozwiązania BPO', 'instructions' => 'Użyj **tekst** aby pogrubić wybrane słowa.'],
-        ['key' => 'field_bpo_hero_title_green',  'label' => 'Tytuł — zielona część (H1)', 'name' => 'bpo_hero_title_green',  'type' => 'textarea', 'rows' => 1, 'default_value' => 'dla większych organizacji', 'instructions' => 'Użyj **tekst** aby pogrubić wybrane słowa.'],
-        ['key' => 'field_bpo_hero_subtitle',     'label' => 'Podtytuł',              'name' => 'bpo_hero_subtitle',     'type' => 'textarea', 'rows' => 3, 'new_lines' => 'br', 'default_value' => 'Zapewniamy kompleksową obsługę kadrowo-płacową firm o różnej skali działalności.'],
-        ['key' => 'field_bpo_hero_btn1_text',    'label' => 'Przycisk 1 — tekst',    'name' => 'bpo_hero_btn1_text',    'type' => 'textarea', 'rows' => 1, 'default_value' => 'Poznaj ofertę'],
-        ['key' => 'field_bpo_hero_btn1_url',     'label' => 'Przycisk 1 — link',     'name' => 'bpo_hero_btn1_url',     'type' => 'text',     'default_value' => '#'],
-        ['key' => 'field_bpo_hero_btn2_text',    'label' => 'Przycisk 2 — tekst',    'name' => 'bpo_hero_btn2_text',    'type' => 'textarea', 'rows' => 1, 'default_value' => 'Porozmawiajmy'],
-        ['key' => 'field_bpo_hero_btn2_url',     'label' => 'Przycisk 2 — link',     'name' => 'bpo_hero_btn2_url',     'type' => 'text',     'default_value' => '/kontakt/'],
-        ['key' => 'field_bpo_hero_logos_title',  'label' => 'Tekst nad logotypami',  'name' => 'bpo_hero_logos_title',  'type' => 'textarea', 'rows' => 1, 'default_value' => 'Zaufało nam ponad 1200 klientów'],
-        ['key' => 'field_bpo_hero_logo_1',       'label' => 'Logo klienta 1',        'name' => 'bpo_hero_logo_1',       'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
-        ['key' => 'field_bpo_hero_logo_2',       'label' => 'Logo klienta 2',        'name' => 'bpo_hero_logo_2',       'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
-        ['key' => 'field_bpo_hero_logo_3',       'label' => 'Logo klienta 3',        'name' => 'bpo_hero_logo_3',       'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
-        ['key' => 'field_bpo_hero_logo_4',       'label' => 'Logo klienta 4',        'name' => 'bpo_hero_logo_4',       'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
+        ['key' => 'field_bpo_hero_eyebrow', 'label' => 'Napis nad tytułem (fioletowy)', 'name' => 'bpo_hero_eyebrow', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Linia biznesowa Grupy Meritoros', 'instructions' => 'Zostaw puste, aby ukryć.'],
+        ['key' => 'field_bpo_hero_heading', 'label' => 'Tytuł — czarna część (H1)', 'name' => 'bpo_hero_heading', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Outsourcing procesów'],
+        ['key' => 'field_bpo_hero_heading_accent', 'label' => 'Tytuł — fioletowa część (H1, nowa linia)', 'name' => 'bpo_hero_heading_accent', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'w 10 dni'],
+        ['key' => 'field_bpo_hero_lead', 'label' => 'Tekst pod tytułem', 'name' => 'bpo_hero_lead', 'type' => 'textarea', 'rows' => 3, 'placeholder' => 'Przejmujemy procesy księgowe, kadrowe i płacowe średnich i większych firm. Usługi BPO rozwijamy teraz pod osobną marką: **Meritoros usługi biznesowe**.', 'instructions' => 'Użyj **tekst** aby pogrubić.'],
+        ['key' => 'field_bpo_hero_cta_text', 'label' => 'Przycisk — tekst', 'name' => 'bpo_hero_cta_text', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Odwiedź Meritoros Usługi Biznesowe'],
+        ['key' => 'field_bpo_hero_cta_url', 'label' => 'Przycisk — link', 'name' => 'bpo_hero_cta_url', 'type' => 'text', 'default_value' => 'https://meritoros-outsourcing.pl/'],
+        ['key' => 'field_bpo_hero_photo', 'label' => 'Zdjęcie', 'name' => 'bpo_hero_photo', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Puste = zdjęcie domyślne z motywu.'],
+        ['key' => 'field_bpo_hero_brand_logo', 'label' => 'Logo marki na zdjęciu', 'name' => 'bpo_hero_brand_logo', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Puste = logo „Meritoros usługi biznesowe” z motywu (wersja z białym napisem, na ciemnej plakietce).'],
+        ['key' => 'field_bpo_hero_logos_title', 'label' => 'Tekst nad logotypami', 'name' => 'bpo_hero_logos_title', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Zaufało nam ponad 1200 klientów'],
+        ['key' => 'field_bpo_hero_logo_1', 'label' => 'Logo klienta 1', 'name' => 'bpo_hero_logo_1', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail'],
+        ['key' => 'field_bpo_hero_logo_2', 'label' => 'Logo klienta 2', 'name' => 'bpo_hero_logo_2', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail'],
+        ['key' => 'field_bpo_hero_logo_3', 'label' => 'Logo klienta 3', 'name' => 'bpo_hero_logo_3', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail'],
+        ['key' => 'field_bpo_hero_logo_4', 'label' => 'Logo klienta 4', 'name' => 'bpo_hero_logo_4', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail'],
 
-        // ── TAB: Info & Nagrody ───────────────────────────────────
-        ['key' => 'field_bpo_tab_info', 'label' => 'Info & Nagrody', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_info_title',    'label' => 'Tytuł sekcji (H2)',          'name' => 'bpo_info_title',    'type' => 'textarea', 'rows' => 2, 'default_value' => "Stabilne procesy. Rzetelne\ndane. Spokój zarządu."],
-        ['key' => 'field_bpo_info_text',     'label' => 'Opis',                  'name' => 'bpo_info_text',     'type' => 'textarea', 'rows' => 4],
-        ['key' => 'field_bpo_info_items',    'label' => 'Lista punktów (1 = 1 linia)', 'name' => 'bpo_info_items', 'type' => 'textarea', 'rows' => 4, 'default_value' => "raportowanie zarządcze i sprawozdawcze dopasowane do potrzeb organizacji\ncyfrowy obieg dokumentów i uporządkowane procesy\npełna zastępowalność i ciągłość obsługi oraz gotowość do skalowania"],
-        ['key' => 'field_bpo_awards_title',  'label' => 'Nagrody — tytuł (H3)',       'name' => 'bpo_awards_title',  'type' => 'textarea', 'rows' => 1, 'default_value' => 'Nagrody i wyróżnienia'],
-        ['key' => 'field_bpo_awards_text',   'label' => 'Nagrody — opis',        'name' => 'bpo_awards_text',   'type' => 'textarea', 'rows' => 2],
-        ['key' => 'field_bpo_awards_logo1',  'label' => 'Nagrody — Logo 1',      'name' => 'bpo_awards_logo1',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
-        ['key' => 'field_bpo_awards_logo2',  'label' => 'Nagrody — Logo 2',      'name' => 'bpo_awards_logo2',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
-        ['key' => 'field_bpo_stat1_image',   'label' => 'Karta 1 — Odznaka ISO', 'name' => 'bpo_stat1_image',   'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Logo ISO 27001'],
-        ['key' => 'field_bpo_stat1_text',    'label' => 'Karta 1 — Tekst',       'name' => 'bpo_stat1_text',    'type' => 'textarea', 'rows' => 1, 'default_value' => "Bezpieczeństwo\ni compliance"],
-        ['key' => 'field_bpo_stat2_image',   'label' => 'Karta 2 — Odznaka ISO', 'name' => 'bpo_stat2_image',   'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Logo ISO 9001'],
-        ['key' => 'field_bpo_stat2_text',    'label' => 'Karta 2 — Tekst',       'name' => 'bpo_stat2_text',    'type' => 'textarea', 'rows' => 1, 'default_value' => "Jakość potwierdzona\nstandardami"],
-        ['key' => 'field_bpo_stat3_text',    'label' => 'Karta 3 — Tekst',       'name' => 'bpo_stat3_text',    'type' => 'textarea', 'rows' => 1, 'default_value' => "Ponad 170\nexpertów"],
+        // ── TAB: Info, rozwiązania, nagrody ──────────────────────
+        ['key' => 'field_bpo_tab_info', 'label' => 'Info i rozwiązania', 'name' => '', 'type' => 'tab'],
+        ['key' => 'field_bpo_info_heading', 'label' => 'Tytuł sekcji (H2)', 'name' => 'bpo_info_heading', 'type' => 'textarea', 'rows' => 2, 'placeholder' => 'Stabilne procesy. Rzetelne dane. **Spokój zarządu.**', 'instructions' => 'Użyj **tekst** aby wyróżnić słowa kolorem.'],
+        ['key' => 'field_bpo_info_lead', 'label' => 'Opis', 'name' => 'bpo_info_lead', 'type' => 'textarea', 'rows' => 4, 'placeholder' => 'Meritoros usługi biznesowe to linia biznesowa Grupy Meritoros dla firm, które chcą przekazać na zewnątrz całe procesy finansowo-kadrowe. Zapewniamy ciągłość i bezpieczeństwo bez budowania własnego zespołu. Pełną ofertę, kalkulator korzyści i opis startu współpracy znajdziesz na nowej stronie marki.'],
+        ['key' => 'field_bpo_info_points', 'label' => 'Punkty (1 linia = 1 punkt)', 'name' => 'bpo_info_points', 'type' => 'textarea', 'rows' => 4, 'placeholder' => "Raportowanie zarządcze i sprawozdawcze\nCyfrowy obieg dokumentów\nPełna zastępowalność i ciągłość obsługi\nGotowość do skalowania"],
+        ['key' => 'field_bpo_tiles_label', 'label' => 'Kafelki — napis nad kafelkami', 'name' => 'bpo_tiles_label', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Rozwiązania w ramach BPO'],
+        ['key' => 'field_bpo_tile1_icon', 'label' => 'Kafelek 1 — ikona', 'name' => 'bpo_tile1_icon', 'type' => 'text', 'default_value' => 'life-buoy', 'instructions' => 'Nazwa ikony z lucide.dev, np. life-buoy, clock, users.'],
+        ['key' => 'field_bpo_tile1_title', 'label' => 'Kafelek 1 — tytuł', 'name' => 'bpo_tile1_title', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'BPO Rescue'],
+        ['key' => 'field_bpo_tile1_text', 'label' => 'Kafelek 1 — opis', 'name' => 'bpo_tile1_text', 'type' => 'textarea', 'rows' => 2, 'placeholder' => 'Szybka pomoc przy zaległościach lub utracie ciągłości: diagnoza, uporządkowanie i przejęcie bieżącej obsługi.'],
+        ['key' => 'field_bpo_tile2_icon', 'label' => 'Kafelek 2 — ikona', 'name' => 'bpo_tile2_icon', 'type' => 'text', 'default_value' => 'clock', 'instructions' => 'Nazwa ikony z lucide.dev, np. life-buoy, clock, users.'],
+        ['key' => 'field_bpo_tile2_title', 'label' => 'Kafelek 2 — tytuł', 'name' => 'bpo_tile2_title', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Obsługa przejściowa'],
+        ['key' => 'field_bpo_tile2_text', 'label' => 'Kafelek 2 — opis', 'name' => 'bpo_tile2_text', 'type' => 'textarea', 'rows' => 2, 'placeholder' => 'Czasowa obsługa procesu do czasu powrotu lub zatrudnienia pracownika.'],
+        ['key' => 'field_bpo_tile3_icon', 'label' => 'Kafelek 3 — ikona', 'name' => 'bpo_tile3_icon', 'type' => 'text', 'default_value' => 'clipboard-check', 'instructions' => 'Nazwa ikony z lucide.dev, np. life-buoy, clock, users.'],
+        ['key' => 'field_bpo_tile3_title', 'label' => 'Kafelek 3 — tytuł', 'name' => 'bpo_tile3_title', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Przygotowanie do audytu'],
+        ['key' => 'field_bpo_tile3_text', 'label' => 'Kafelek 3 — opis', 'name' => 'bpo_tile3_text', 'type' => 'textarea', 'rows' => 2, 'placeholder' => 'Uporządkowanie rozrachunków i dokumentacji przed badaniem, we współpracy z biegłym rewidentem.'],
+        ['key' => 'field_bpo_tile4_icon', 'label' => 'Kafelek 4 — ikona', 'name' => 'bpo_tile4_icon', 'type' => 'text', 'default_value' => 'users', 'instructions' => 'Nazwa ikony z lucide.dev, np. life-buoy, clock, users.'],
+        ['key' => 'field_bpo_tile4_title', 'label' => 'Kafelek 4 — tytuł', 'name' => 'bpo_tile4_title', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Sieć ekspertów'],
+        ['key' => 'field_bpo_tile4_text', 'label' => 'Kafelek 4 — opis', 'name' => 'bpo_tile4_text', 'type' => 'textarea', 'rows' => 2, 'placeholder' => 'Dostęp do specjalistów dobranych do problemu; Meritoros koordynuje i odpowiada za całość.'],
+        ['key' => 'field_bpo_proc_label', 'label' => 'Procesy — napis', 'name' => 'bpo_proc_label', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Procesy, które przejmujemy:'],
+        ['key' => 'field_bpo_proc_items', 'label' => 'Procesy (1 linia = 1 etykieta)', 'name' => 'bpo_proc_items', 'type' => 'textarea', 'rows' => 5, 'placeholder' => "Księga główna\nZobowiązania\nNależności\nKadry\nPłace"],
+        ['key' => 'field_bpo_cert_label', 'label' => 'Nagrody i certyfikaty — napis', 'name' => 'bpo_cert_label', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Nagrody i certyfikaty'],
+        ['key' => 'field_bpo_cert_1', 'label' => 'Nagroda/certyfikat 1', 'name' => 'bpo_cert_1', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Puste = Forbes z motywu.'],
+        ['key' => 'field_bpo_cert_2', 'label' => 'Nagroda/certyfikat 2', 'name' => 'bpo_cert_2', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Puste = Gazele Biznesu z motywu.'],
+        ['key' => 'field_bpo_cert_3', 'label' => 'Nagroda/certyfikat 3', 'name' => 'bpo_cert_3', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Puste = ISO 27001 z motywu.'],
+        ['key' => 'field_bpo_cert_4', 'label' => 'Nagroda/certyfikat 4', 'name' => 'bpo_cert_4', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Puste = ISO 9001 z motywu.'],
+        ['key' => 'field_bpo_awards_logo1', 'label' => 'Nagrody — Logo 1 (strona główna i O nas)', 'name' => 'bpo_awards_logo1', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Nie pokazuje się na stronie BPO — używane w sekcji wartości na stronie głównej i O nas.'],
+        ['key' => 'field_bpo_awards_logo2', 'label' => 'Nagrody — Logo 2 (strona główna i O nas)', 'name' => 'bpo_awards_logo2', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'thumbnail', 'instructions' => 'Nie pokazuje się na stronie BPO — używane w sekcji wartości na stronie głównej i O nas.'],
+        ['key' => 'field_bpo_info_cta_text', 'label' => 'Przycisk — tekst', 'name' => 'bpo_info_cta_text', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Zobacz pełną ofertę BPO'],
+        ['key' => 'field_bpo_info_cta_url', 'label' => 'Przycisk — link', 'name' => 'bpo_info_cta_url', 'type' => 'text', 'default_value' => 'https://meritoros-outsourcing.pl/'],
 
-        // ── TAB: Obszary współpracy ───────────────────────────────
-        ['key' => 'field_bpo_tab_obszary', 'label' => 'Obszary współpracy', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_areas_title',   'label' => 'Tytuł sekcji (H2)',   'name' => 'bpo_areas_title',   'type' => 'textarea', 'rows' => 1, 'default_value' => 'Obszar współpracy'],
-        ['key' => 'field_bpo_area1_title',   'label' => 'Karta 1 — Tytuł',  'name' => 'bpo_area1_title',  'type' => 'textarea', 'rows' => 1, 'default_value' => 'Rozwiązania kadrowe'],
-        ['key' => 'field_bpo_area1_desc',    'label' => 'Karta 1 — Opis',   'name' => 'bpo_area1_desc',   'type' => 'textarea', 'rows' => 2, 'default_value' => 'Kompleksowa obsługa kadrowo-płacowa – od umów i list płac po rozliczenia z ZUS i US, z pełną zastępowalnością zespołu.'],
-        ['key' => 'field_bpo_area1_image',   'label' => 'Karta 1 — Zdjęcie','name' => 'bpo_area1_image',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'medium'],
-        ['key' => 'field_bpo_area1_url',     'label' => 'Karta 1 — Link',   'name' => 'bpo_area1_url',    'type' => 'url'],
-        ['key' => 'field_bpo_area2_title',   'label' => 'Karta 2 — Tytuł',  'name' => 'bpo_area2_title',  'type' => 'textarea', 'rows' => 1, 'default_value' => 'Rozwiązania księgowe'],
-        ['key' => 'field_bpo_area2_desc',    'label' => 'Karta 2 — Opis',   'name' => 'bpo_area2_desc',   'type' => 'textarea', 'rows' => 2, 'default_value' => 'Pełna księgowość, raportowanie zarządcze i sprawozdawcze – terminowo i zgodnie ze standardami, bez zakłóceń operacyjnych.'],
-        ['key' => 'field_bpo_area2_image',   'label' => 'Karta 2 — Zdjęcie','name' => 'bpo_area2_image',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'medium'],
-        ['key' => 'field_bpo_area2_url',     'label' => 'Karta 2 — Link',   'name' => 'bpo_area2_url',    'type' => 'url'],
-        ['key' => 'field_bpo_area3_title',   'label' => 'Karta 3 — Tytuł',  'name' => 'bpo_area3_title',  'type' => 'textarea', 'rows' => 1, 'default_value' => 'Transformacja cyfrowa'],
-        ['key' => 'field_bpo_area3_desc',    'label' => 'Karta 3 — Opis',   'name' => 'bpo_area3_desc',   'type' => 'textarea', 'rows' => 2, 'default_value' => 'Wdrożenie RPA, e-teczek i elektronicznego obiegu dokumentów – automatyzujemy procesy, żeby organizacja działała sprawniej.'],
-        ['key' => 'field_bpo_area3_image',   'label' => 'Karta 3 — Zdjęcie','name' => 'bpo_area3_image',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'medium'],
-        ['key' => 'field_bpo_area3_url',     'label' => 'Karta 3 — Link',   'name' => 'bpo_area3_url',    'type' => 'url'],
-
-        // ── TAB: BPO Kadrowe ──────────────────────────────────────
-        ['key' => 'field_bpo_tab_kad', 'label' => 'BPO Kadrowe', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_kad_title',     'label' => 'Tytuł (zielony fragment)', 'name' => 'bpo_kad_title_suffix', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Rozwiązania Kadrowe'],
-        ['key' => 'field_bpo_kad_text',      'label' => 'Opis',                    'name' => 'bpo_kad_text',         'type' => 'textarea', 'rows' => 4],
-        ['key' => 'field_bpo_kad_items',     'label' => 'Usługi (1 linia = 1 kafelek)', 'name' => 'bpo_kad_items',  'type' => 'textarea', 'rows' => 10],
-        ['key' => 'field_bpo_kad_btn1_text', 'label' => 'Przycisk 1 — tekst',      'name' => 'bpo_kad_btn1_text',    'type' => 'textarea', 'rows' => 1, 'default_value' => 'Dlaczego BPO z nami'],
-        ['key' => 'field_bpo_kad_btn1_url',  'label' => 'Przycisk 1 — link',       'name' => 'bpo_kad_btn1_url',     'type' => 'text',     'default_value' => '#'],
-        ['key' => 'field_bpo_kad_btn2_text', 'label' => 'Przycisk 2 — tekst',      'name' => 'bpo_kad_btn2_text',    'type' => 'textarea', 'rows' => 1, 'default_value' => 'Sprawdź rozwiązania kadrowe'],
-        ['key' => 'field_bpo_kad_btn2_url',  'label' => 'Przycisk 2 — link',       'name' => 'bpo_kad_btn2_url',     'type' => 'text',     'default_value' => '/kontakt/'],
-
-        // ── TAB: BPO Księgowe ─────────────────────────────────────
-        ['key' => 'field_bpo_tab_ks', 'label' => 'BPO Księgowe', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_ks_title',    'label' => 'Tytuł (zielony fragment)', 'name' => 'bpo_ks_title_suffix', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Rozwiązania księgowe'],
-        ['key' => 'field_bpo_ks_text',     'label' => 'Opis',                    'name' => 'bpo_ks_text',         'type' => 'textarea', 'rows' => 4],
-        ['key' => 'field_bpo_ks_items',    'label' => 'Usługi (1 linia = 1 kafelek)', 'name' => 'bpo_ks_items',  'type' => 'textarea', 'rows' => 10],
-        ['key' => 'field_bpo_ks_btn_text', 'label' => 'Przycisk — tekst',        'name' => 'bpo_ks_btn_text',     'type' => 'textarea', 'rows' => 1, 'default_value' => 'Dlaczego BPO z nami'],
-        ['key' => 'field_bpo_ks_btn_url',  'label' => 'Przycisk — link',         'name' => 'bpo_ks_btn_url',      'type' => 'text',     'default_value' => '#'],
-
-        // ── TAB: CTA baner ────────────────────────────────────────
-        ['key' => 'field_bpo_tab_cta', 'label' => 'CTA Baner', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_cta_title',    'label' => 'Tytuł banera',   'name' => 'bpo_cta_title',    'type' => 'textarea', 'rows' => 2, 'default_value' => 'Porozmawiajmy o obsłudze księgowej dla Twojej firmy'],
-        ['key' => 'field_bpo_cta_subtitle', 'label' => 'Podtytuł',       'name' => 'bpo_cta_subtitle', 'type' => 'textarea', 'rows' => 1],
-        ['key' => 'field_bpo_cta_btn_text', 'label' => 'Przycisk — tekst','name' => 'bpo_cta_btn_text', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Umów się na rozmowę'],
-        ['key' => 'field_bpo_cta_btn_url',  'label' => 'Przycisk — link', 'name' => 'bpo_cta_btn_url',  'type' => 'text',     'default_value' => '/kontakt/'],
-
-        // ── TAB: Transformacja cyfrowa ────────────────────────────
-        ['key' => 'field_bpo_tab_td', 'label' => 'Transformacja cyfrowa', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_td_title', 'label' => 'Tytuł (H2)',                          'name' => 'bpo_td_title', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Transformacja Cyfrowa'],
-        ['key' => 'field_bpo_td_text',  'label' => 'Opis',                           'name' => 'bpo_td_text',  'type' => 'textarea', 'rows' => 4],
-        ['key' => 'field_bpo_td_bg',    'label' => 'Zdjęcie tła (ciemne)',           'name' => 'bpo_td_bg',    'type' => 'image',    'return_format' => 'array', 'preview_size' => 'medium'],
-        ['key' => 'field_bpo_td_items', 'label' => 'Lista punktów (1 linia = 1 pkt)','name' => 'bpo_td_items', 'type' => 'textarea', 'rows' => 6, 'default_value' => "Robotyzacja RPA\nE-teczki\nOptymalizacja procesów\nElektroniczny obieg dokumentów\nAutomatyzacja raportowania"],
-
-        // ── TAB: Dlaczego BPO ─────────────────────────────────────
-        ['key' => 'field_bpo_tab_dlaczego', 'label' => 'Dlaczego BPO', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_dlaczego_title', 'label' => 'Tytuł sekcji', 'name' => 'bpo_dlaczego_title', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Dlaczego BPO z Meritoros?'],
-        [
-            'key' => 'field_bpo_d1', 'label' => 'Karta 1', 'name' => 'bpo_d1', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_d1_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text',     'default_value' => 'trending-up'],
-                ['key' => 'field_bpo_d1_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Efektywność kosztowa'],
-                ['key' => 'field_bpo_d1_text',  'label' => 'Opis',           'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_d2', 'label' => 'Karta 2', 'name' => 'bpo_d2', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_d2_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text',     'default_value' => 'clock'],
-                ['key' => 'field_bpo_d2_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1, 'default_value' => "Uwolnienie czasu\ni usprawnienie procesów"],
-                ['key' => 'field_bpo_d2_text',  'label' => 'Opis',           'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_d3', 'label' => 'Karta 3', 'name' => 'bpo_d3', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_d3_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text',     'default_value' => 'expand'],
-                ['key' => 'field_bpo_d3_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1, 'default_value' => "Elastyczność i skalowanie\noperacji"],
-                ['key' => 'field_bpo_d3_text',  'label' => 'Opis',           'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_d4', 'label' => 'Karta 4', 'name' => 'bpo_d4', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_d4_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text'],
-                ['key' => 'field_bpo_d4_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1],
-                ['key' => 'field_bpo_d4_text',  'label' => 'Opis',           'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_d5', 'label' => 'Karta 5', 'name' => 'bpo_d5', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_d5_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text'],
-                ['key' => 'field_bpo_d5_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1],
-                ['key' => 'field_bpo_d5_text',  'label' => 'Opis',           'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_d6', 'label' => 'Karta 6', 'name' => 'bpo_d6', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_d6_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text'],
-                ['key' => 'field_bpo_d6_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1],
-                ['key' => 'field_bpo_d6_text',  'label' => 'Opis',           'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_d7', 'label' => 'Karta 7', 'name' => 'bpo_d7', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_d7_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text'],
-                ['key' => 'field_bpo_d7_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1],
-                ['key' => 'field_bpo_d7_text',  'label' => 'Opis',           'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_d8', 'label' => 'Karta 8', 'name' => 'bpo_d8', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_d8_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text'],
-                ['key' => 'field_bpo_d8_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1],
-                ['key' => 'field_bpo_d8_text',  'label' => 'Opis',           'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-
-        // ── TAB: Model współpracy ─────────────────────────────────
-        ['key' => 'field_bpo_tab_model', 'label' => 'Model współpracy', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_model_title',    'label' => 'Tytuł sekcji (H2)', 'name' => 'bpo_model_title',    'type' => 'textarea', 'rows' => 1, 'default_value' => 'Model współpracy'],
-        ['key' => 'field_bpo_model_subtitle', 'label' => 'Opis',         'name' => 'bpo_model_subtitle', 'type' => 'textarea', 'rows' => 2],
-        [
-            'key' => 'field_bpo_model1', 'label' => 'Karta 1 (biała)', 'name' => 'bpo_model1', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_m1_icon',  'label' => 'Ikona (Lucide)', 'name' => 'icon',  'type' => 'text',     'default_value' => 'network'],
-                ['key' => 'field_bpo_m1_title', 'label' => 'Tytuł',          'name' => 'title', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Kompleksowa obsługa'],
-                ['key' => 'field_bpo_m1_text',  'label' => 'Opis (tył karty)','name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_model2', 'label' => 'Karta 2 (ze zdjęciem)', 'name' => 'bpo_model2', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_m2_image', 'label' => 'Zdjęcie tła', 'name' => 'image', 'type' => 'image',    'return_format' => 'array', 'preview_size' => 'medium'],
-                ['key' => 'field_bpo_m2_title', 'label' => 'Tytuł',       'name' => 'title', 'type' => 'textarea', 'rows' => 2, 'default_value' => "Outsourcing wybranych\nprocesów"],
-                ['key' => 'field_bpo_m2_text',  'label' => 'Opis (tył)',   'name' => 'text',  'type' => 'textarea', 'rows' => 3],
-            ],
-        ],
-
-        // ── TAB: Jak wygląda współpraca ───────────────────────────
-        ['key' => 'field_bpo_tab_wsp', 'label' => 'Jak wygląda współpraca', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_wsp_title',    'label' => 'Tytuł sekcji (H2)',    'name' => 'bpo_wsp_title',    'type' => 'textarea', 'rows' => 1, 'default_value' => 'Jak wygląda bieżąca współpraca'],
-        ['key' => 'field_bpo_wsp_btn_text', 'label' => 'Przycisk — tekst','name' => 'bpo_wsp_btn_text', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Poznaj więcej historii'],
-        ['key' => 'field_bpo_wsp_btn_url',  'label' => 'Przycisk — link', 'name' => 'bpo_wsp_btn_url',  'type' => 'text', 'default_value' => '#'],
-        [
-            'key' => 'field_bpo_wsp_step_1', 'label' => 'Krok 01', 'name' => 'bpo_wsp_step_1', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_wsp1_title', 'label' => 'Tytuł (H3)', 'name' => 'title', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Indywidualna organizacja pracy'],
-                ['key' => 'field_bpo_wsp1_lead',  'label' => 'Intro', 'name' => 'lead',  'type' => 'textarea', 'rows' => 1, 'default_value' => 'W zależności od potrzeb możemy pracować:'],
-                ['key' => 'field_bpo_wsp1_items', 'label' => 'Punkty (1 linia = 1 pkt)', 'name' => 'items', 'type' => 'textarea', 'rows' => 3, 'default_value' => "na bieżąco – obsługując codzienne procesy\nw cyklach tygodniowych\nw innych ustalonych odstępach czasu"],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_wsp_step_2', 'label' => 'Krok 02', 'name' => 'bpo_wsp_step_2', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_wsp2_title', 'label' => 'Tytuł (H3)', 'name' => 'title', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Elastyczne zamknięcie miesiąca'],
-                ['key' => 'field_bpo_wsp2_lead',  'label' => 'Intro', 'name' => 'lead',  'type' => 'textarea', 'rows' => 2],
-                ['key' => 'field_bpo_wsp2_items', 'label' => 'Punkty (1 linia = 1 pkt)', 'name' => 'items', 'type' => 'textarea', 'rows' => 3, 'default_value' => "część firm potrzebuje raportów do 20. dnia miesiąca\ninne wymagają wyników już w 3. lub 4. dniu roboczym"],
-            ],
-        ],
-        [
-            'key' => 'field_bpo_wsp_step_3', 'label' => 'Krok 03', 'name' => 'bpo_wsp_step_3', 'type' => 'group',
-            'sub_fields' => [
-                ['key' => 'field_bpo_wsp3_title', 'label' => 'Tytuł (H3)', 'name' => 'title', 'type' => 'textarea', 'rows' => 1, 'default_value' => 'Zakres i częstotliwość raportowania ustalamy indywidualnie.'],
-                ['key' => 'field_bpo_wsp3_lead',  'label' => 'Intro', 'name' => 'lead',  'type' => 'textarea', 'rows' => 1, 'default_value' => 'W standardzie klient otrzymuje:'],
-                ['key' => 'field_bpo_wsp3_items', 'label' => 'Punkty (1 linia = 1 pkt)', 'name' => 'items', 'type' => 'textarea', 'rows' => 3, 'default_value' => "rachunek zysków i strat\nbilans\nzestawienie należności i zobowiązań"],
-            ],
-        ],
+        // ── TAB: Blog ─────────────────────────────────────────────
+        ['key' => 'field_bpo_tab_blog', 'label' => 'Blog', 'name' => '', 'type' => 'tab'],
+        ['key' => 'field_bpo_blog_label', 'label' => 'Napis nad tytułem', 'name' => 'bpo_blog_label', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Wiedza i aktualności'],
+        ['key' => 'field_bpo_blog_title', 'label' => 'Tytuł (H2)', 'name' => 'bpo_blog_title', 'type' => 'textarea', 'rows' => 1, 'placeholder' => 'Wiedza o **outsourcingu procesów**', 'instructions' => 'Użyj **tekst** aby wyróżnić słowa kolorem.'],
+        ['key' => 'field_bpo_blog_category', 'label' => 'Kategoria wpisów', 'name' => 'bpo_blog_category', 'type' => 'taxonomy', 'taxonomy' => 'category', 'field_type' => 'select', 'return_format' => 'id', 'add_term' => 0, 'save_terms' => 0, 'load_terms' => 0, 'allow_null' => 1, 'instructions' => 'Puste = kategoria BPO (ID 27). Pokazywane są 3 najnowsze wpisy.'],
 
         // ── TAB: Historie klientów ────────────────────────────────
         ['key' => 'field_bpo_tab_hist', 'label' => 'Historie klientów', 'name' => '', 'type' => 'tab'],
@@ -1369,14 +1224,6 @@ acf_add_local_field_group([
             ],
         ],
 
-        // ── TAB: Systemy ERP ──────────────────────────────────────
-        ['key' => 'field_bpo_tab_sys', 'label' => 'Systemy ERP', 'name' => '', 'type' => 'tab'],
-        ['key' => 'field_bpo_sys_title',  'label' => 'Tytuł sekcji', 'name' => 'bpo_sys_title',  'type' => 'textarea', 'rows' => 2, 'default_value' => "Obsługa wielu systemów\nksięgowych"],
-        ['key' => 'field_bpo_sys_text',   'label' => 'Opis',          'name' => 'bpo_sys_text',   'type' => 'textarea', 'rows' => 2],
-        ['key' => 'field_bpo_sys_logo1',  'label' => 'Logo systemu 1','name' => 'bpo_sys_logo1',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
-        ['key' => 'field_bpo_sys_logo2',  'label' => 'Logo systemu 2','name' => 'bpo_sys_logo2',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
-        ['key' => 'field_bpo_sys_logo3',  'label' => 'Logo systemu 3','name' => 'bpo_sys_logo3',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
-        ['key' => 'field_bpo_sys_logo4',  'label' => 'Logo systemu 4','name' => 'bpo_sys_logo4',  'type' => 'image',    'return_format' => 'array', 'preview_size' => 'thumbnail'],
     ],
     'location'   => $bpo_page_location,
     'menu_order' => 0,

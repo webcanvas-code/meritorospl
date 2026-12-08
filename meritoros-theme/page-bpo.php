@@ -1,21 +1,18 @@
 <?php
 /* Template Name: BPO */
 get_header();
+
+// Blog: wpisy z kategorii BPO (domyślnie ID 27), z własnym tytułem
+$_bpo_blog_cat = (int) mer_field('bpo_blog_category', 27);
 ?>
 <main class="bg-white text-slate-900 antialiased">
     <?php get_template_part('template-parts/section', 'bpo-hero'); ?>
     <?php get_template_part('template-parts/section', 'bpo-info'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-obszary'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-kadrowe'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-ksiegowe'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-cta'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-cyfrowa'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-dlaczego'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-model'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-wspolpraca'); ?>
     <?php get_template_part('template-parts/section', 'bpo-historie'); ?>
-    <?php get_template_part('template-parts/section', 'bpo-systemy'); ?>
-    <?php get_template_part('template-parts/section', 'blog'); ?>
-    <?php get_template_part('template-parts/section', 'newsletter'); ?>
+    <?php get_template_part('template-parts/section', 'blog', [
+        'category' => $_bpo_blog_cat,
+        'label'    => mer_field('bpo_blog_label', __('Wiedza i aktualności', 'meritoros')),
+        'title'    => mer_field('bpo_blog_title', __('Wiedza o **outsourcingu procesów**', 'meritoros')),
+    ]); ?>
 </main>
 <?php get_footer(); ?>

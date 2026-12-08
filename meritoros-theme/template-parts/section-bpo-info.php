@@ -1,79 +1,128 @@
 <?php
-$info_title   = __( mer_field('bpo_info_title',   "Stabilne procesy. Rzetelne\ndane. Spokój zarządu."), 'meritoros' );
-$info_text    = __( mer_field('bpo_info_text',    'Wspieramy większe firmy w obszarze księgowości, kadr i płac, back-office, przejmując odpowiedzialność za jakość, terminowość i ciągłość działania. Dostarczamy dane i raporty w harmonogramie dopasowanym do zarządu – tak, żeby decyzje były oparte na spójnych informacjach, a nie „gaszeniu pożarów".'), 'meritoros' );
-$_items_raw = str_replace(["\r\n", "\r"], "\n", trim(mer_field('bpo_info_items', "raportowanie zarządcze i sprawozdawcze dopasowane do potrzeb organizacji\ncyfrowy obieg dokumentów i uporządkowane procesy\npełna zastępowalność i ciągłość obsługi oraz gotowość do skalowania")));
-$info_items = array_filter(array_map(function($it) { return __( trim($it), 'meritoros' ); }, preg_split('/\n+/', $_items_raw)));
+/**
+ * BPO — komunikat, punkty, kafelki „Rozwiązania w ramach BPO”, procesy, nagrody i certyfikaty.
+ * Nowe nazwy pól (bpo_info_heading…), żeby stare treści z bazy nie nadpisały nowego układu.
+ */
+$heading = mer_field('bpo_info_heading', __('Stabilne procesy. Rzetelne dane. **Spokój zarządu.**', 'meritoros'));
+$lead    = mer_field('bpo_info_lead',    __('Meritoros usługi biznesowe to linia biznesowa Grupy Meritoros dla firm, które chcą przekazać na zewnątrz całe procesy finansowo-kadrowe. Zapewniamy ciągłość i bezpieczeństwo bez budowania własnego zespołu. Pełną ofertę, kalkulator korzyści i opis startu współpracy znajdziesz na nowej stronie marki.', 'meritoros'));
 
-$awards_title = __( mer_field('bpo_awards_title', 'Nagrody i wyróżnienia'), 'meritoros' );
-$awards_text  = __( mer_field('bpo_awards_text',  'Wyróżnienia są efektem tego, jak rozwijamy Meritoros: konsekwentnie i procesowo. Trzymamy standard, który ma działać w praktyce - codziennie.'), 'meritoros' );
-$_img         = get_template_directory_uri() . '/images/';
-$awards_logo1 = get_field('bpo_awards_logo1') ?: ['url' => $_img . 'forbes.png',      'alt' => 'Forbes'];
-$awards_logo2 = get_field('bpo_awards_logo2') ?: ['url' => $_img . 'logo_gazele.png', 'alt' => 'Gazele Biznesu'];
+$_lines = function (string $raw): array {
+    $raw = str_replace(["\r\n", "\r"], "\n", trim($raw));
+    return array_values(array_filter(array_map('trim', preg_split('/\n+/', $raw))));
+};
+$points = $_lines(mer_field('bpo_info_points', implode("\n", [
+    __('Raportowanie zarządcze i sprawozdawcze', 'meritoros'),
+    __('Cyfrowy obieg dokumentów', 'meritoros'),
+    __('Pełna zastępowalność i ciągłość obsługi', 'meritoros'),
+    __('Gotowość do skalowania', 'meritoros'),
+])));
 
-$stat1_image = get_field('bpo_stat1_image') ?: ['url' => $_img . 'ISO27001.png', 'alt' => 'ISO 27001'];
-$stat1_text  = __( str_replace("\r\n", "\n", mer_field('bpo_stat1_text', "Bezpieczeństwo\ni compliance")), 'meritoros' );
-$stat2_image = get_field('bpo_stat2_image') ?: ['url' => $_img . 'ISO9001.png',  'alt' => 'ISO 9001'];
-$stat2_text  = __( str_replace("\r\n", "\n", mer_field('bpo_stat2_text', "Jakość potwierdzona\nstandardami")), 'meritoros' );
-$stat3_text  = __( str_replace("\r\n", "\n", mer_field('bpo_stat3_text', "Ponad 170\nexpertów")), 'meritoros' );
+$tiles_label = mer_field('bpo_tiles_label', __('Rozwiązania w ramach BPO', 'meritoros'));
+$_tile_defaults = [
+    1 => ['life-buoy',       __('BPO Rescue', 'meritoros'),               __('Szybka pomoc przy zaległościach lub utracie ciągłości: diagnoza, uporządkowanie i przejęcie bieżącej obsługi.', 'meritoros')],
+    2 => ['clock',           __('Obsługa przejściowa', 'meritoros'),      __('Czasowa obsługa procesu do czasu powrotu lub zatrudnienia pracownika.', 'meritoros')],
+    3 => ['clipboard-check', __('Przygotowanie do audytu', 'meritoros'),  __('Uporządkowanie rozrachunków i dokumentacji przed badaniem, we współpracy z biegłym rewidentem.', 'meritoros')],
+    4 => ['users',           __('Sieć ekspertów', 'meritoros'),           __('Dostęp do specjalistów dobranych do problemu; Meritoros koordynuje i odpowiada za całość.', 'meritoros')],
+];
+$tiles = [];
+foreach ($_tile_defaults as $i => [$icon, $title, $text]) {
+    $tiles[] = [
+        'icon'  => "bpo_tile{$i}_icon",
+        'iconf' => $icon,
+        'title' => mer_field("bpo_tile{$i}_title", $title),
+        'text'  => mer_field("bpo_tile{$i}_text",  $text),
+    ];
+}
+
+$proc_label = mer_field('bpo_proc_label', __('Procesy, które przejmujemy:', 'meritoros'));
+$processes  = $_lines(mer_field('bpo_proc_items', implode("\n", [
+    __('Księga główna', 'meritoros'),
+    __('Zobowiązania', 'meritoros'),
+    __('Należności', 'meritoros'),
+    __('Kadry', 'meritoros'),
+    __('Płace', 'meritoros'),
+])));
+
+$cert_label = mer_field('bpo_cert_label', __('Nagrody i certyfikaty', 'meritoros'));
+$_img = get_template_directory_uri() . '/images/';
+$_cert_defaults = [
+    1 => ['url' => $_img . 'forbes-crop.png',      'alt' => 'Diamenty Miesięcznika Forbes 2024', 'class' => 'h-24'],
+    2 => ['url' => $_img . 'logo_gazele.png',      'alt' => 'Gazele Biznesu',                    'class' => 'h-20'],
+    3 => ['url' => $_img . 'ISO_27001-dark.svg',   'alt' => 'ISO 27001',                         'class' => 'h-24'],
+    4 => ['url' => $_img . 'ISO_9001_cert.png',    'alt' => 'ISO 9001:2015',                     'class' => 'h-24'],
+];
+$certs = [];
+foreach ($_cert_defaults as $i => $def) {
+    $acf = get_field("bpo_cert_{$i}");
+    $certs[] = is_array($acf) ? ['url' => $acf['url'], 'alt' => $acf['alt'] ?: $def['alt'], 'class' => $def['class']] : $def;
+}
+
+$cta_text = mer_field('bpo_info_cta_text', __('Zobacz pełną ofertę BPO', 'meritoros'));
+$cta_url  = mer_field('bpo_info_cta_url',  'https://meritoros-outsourcing.pl/');
 ?>
 
 <section id="bpo-info" class="py-16 md:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-6 w-full">
-        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 mb-16">
             <div>
                 <h2 class="text-pretty text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-tight">
-                    <?php echo mer_esc($info_title); ?>
+                    <?php echo mer_esc($heading); ?>
                 </h2>
-                <p class="text-lg text-slate-500 mb-8 leading-relaxed">
-                    <?php echo mer_esc($info_text); ?>
+                <p class="text-lg text-slate-500 leading-relaxed">
+                    <?php echo mer_esc($lead); ?>
                 </p>
-                <ul class="space-y-4">
-                    <?php foreach ($info_items as $item) : ?>
+            </div>
+            <?php if ($points) : ?>
+                <ul class="space-y-4 flex flex-col justify-center">
+                    <?php foreach ($points as $point) : ?>
                         <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle-2" stroke-width="1.5" class="w-6 h-6 text-[#00d084] shrink-0 mt-0.5"></i>
-                            <span class="text-lg text-slate-700"><?php echo mer_esc($item); ?></span>
+                            <i data-lucide="check-circle-2" stroke-width="1.5" class="w-6 h-6 mer-ub-text shrink-0 mt-0.5"></i>
+                            <span class="text-lg text-slate-700"><?php echo mer_esc($point); ?></span>
                         </li>
                     <?php endforeach; ?>
                 </ul>
-            </div>
-
-            <div class="flex flex-col justify-center">
-                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-8">
-                    <h3 class="text-2xl font-bold tracking-tight mb-4"><?php echo mer_esc($awards_title); ?></h3>
-                    <p class="text-lg text-slate-500 leading-relaxed mb-6"><?php echo mer_esc($awards_text); ?></p>
-                    <div class="flex items-center gap-6 flex-wrap">
-                        <?php if (is_array($awards_logo1)) : ?>
-                            <img src="<?php echo esc_url($awards_logo1['url']); ?>" alt="<?php echo esc_attr($awards_logo1['alt'] ?: __('Nagroda', 'meritoros')); ?>" class="object-contain" style="width:120px;height:100px;" loading="lazy">
-                        <?php endif; ?>
-                        <?php if (is_array($awards_logo2)) : ?>
-                            <img src="<?php echo esc_url($awards_logo2['url']); ?>" alt="<?php echo esc_attr($awards_logo2['alt'] ?: __('Nagroda', 'meritoros')); ?>" class="h-16 w-auto object-contain" loading="lazy">
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
+            <?php endif; ?>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6 mt-24">
-            <div class="bg-[#00d084] text-white p-8 rounded-2xl flex items-center justify-start text-left min-h-[160px] gap-6">
-                <?php if (is_array($stat1_image)) : ?>
-                    <img src="<?php echo esc_url($stat1_image['url']); ?>" alt="<?php echo esc_attr($stat1_image['alt']); ?>" class="h-14 w-auto shrink-0 object-contain opacity-90" loading="lazy">
-                <?php else : ?>
-                    <i data-lucide="shield-check" stroke-width="1.5" class="h-12 w-12 shrink-0 opacity-80"></i>
-                <?php endif; ?>
-                <h4 class="text-xl font-medium tracking-tight"><?php echo mer_esc($stat1_text); ?></h4>
+        <?php if ($tiles_label) : ?>
+            <p class="mer-ub-text uppercase tracking-widest text-sm font-bold mb-5"><?php echo mer_esc($tiles_label); ?></p>
+        <?php endif; ?>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <?php foreach ($tiles as $tile) : ?>
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 lg:p-7">
+                    <div class="w-12 h-12 rounded-xl mer-ub-soft flex items-center justify-center mb-5">
+                        <?php echo mer_icon($tile['icon'], $tile['iconf'], 'w-6 h-6 mer-ub-text'); ?>
+                    </div>
+                    <h3 class="text-lg font-bold tracking-tight mb-2"><?php echo mer_esc($tile['title']); ?></h3>
+                    <p class="text-sm text-slate-500 leading-relaxed"><?php echo mer_esc($tile['text']); ?></p>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <?php if ($processes) : ?>
+            <div class="mt-8 flex flex-wrap gap-2.5 items-center">
+                <span class="text-base font-semibold text-slate-900 mr-2"><?php echo mer_esc($proc_label); ?></span>
+                <?php foreach ($processes as $process) : ?>
+                    <span class="inline-flex items-center rounded-full mer-ub-chip px-4 py-2 text-sm font-semibold"><?php echo mer_esc($process); ?></span>
+                <?php endforeach; ?>
             </div>
-            <div class="bg-[#00d084] text-white p-8 rounded-2xl flex items-center justify-start text-left min-h-[160px] gap-6">
-                <?php if (is_array($stat2_image)) : ?>
-                    <img src="<?php echo esc_url($stat2_image['url']); ?>" alt="<?php echo esc_attr($stat2_image['alt']); ?>" class="h-14 w-auto shrink-0 object-contain opacity-90" loading="lazy">
-                <?php else : ?>
-                    <i data-lucide="award" stroke-width="1.5" class="h-12 w-12 shrink-0 opacity-80"></i>
-                <?php endif; ?>
-                <h4 class="text-xl font-medium tracking-tight"><?php echo mer_esc($stat2_text); ?></h4>
+        <?php endif; ?>
+
+        <div class="mt-16 pt-10 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div>
+                <p class="text-base font-semibold text-slate-500 mb-5"><?php echo mer_esc($cert_label); ?></p>
+                <div class="flex flex-wrap items-center gap-x-12 gap-y-8">
+                    <?php foreach ($certs as $cert) : ?>
+                        <img src="<?php echo esc_url($cert['url']); ?>" alt="<?php echo esc_attr($cert['alt']); ?>" class="<?php echo esc_attr($cert['class']); ?> w-auto object-contain" loading="lazy">
+                    <?php endforeach; ?>
+                </div>
             </div>
-            <div class="bg-[#00d084] text-white p-8 rounded-2xl flex items-center justify-start text-left min-h-[160px] gap-6">
-                <i data-lucide="users" stroke-width="1.5" class="h-12 w-12 shrink-0 opacity-80"></i>
-                <h4 class="text-xl font-medium tracking-tight"><?php echo mer_esc($stat3_text); ?></h4>
-            </div>
+            <?php if ($cta_text) : ?>
+                <a href="<?php echo esc_url($cta_url); ?>" class="mer-ub-btn shrink-0 px-7 py-3.5 rounded-full text-white text-base font-semibold transition-colors inline-flex items-center justify-center self-start lg:self-auto">
+                    <?php echo mer_esc($cta_text); ?>
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 </section>

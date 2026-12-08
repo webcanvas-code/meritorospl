@@ -6,14 +6,27 @@ $section_title = (get_field('blog_title',     $_blog_id) ?: __('Blog', 'meritoro
 $link_text     = (get_field('blog_link_text', $_blog_id) ?: __('Wszystkie wpisy', 'meritoros'));
 $link_url      = (get_field('blog_link_url',  $_blog_id) ?: get_permalink(get_option('page_for_posts')) ?: '/blog');
 
+// Opcjonalne nadpisania z get_template_part(..., $args), np. na stronie BPO:
+// 'category' (ID kategorii), 'label', 'title'. Bez $args sekcja działa jak dotąd.
+$_cat_id = !empty($args['category']) ? (int) $args['category'] : 0;
+if (!empty($args['label'])) $section_label = $args['label'];
+if (!empty($args['title'])) $section_title = $args['title'];
+if ($_cat_id && ($_cat_link = get_category_link($_cat_id)) && !is_wp_error($_cat_link)) {
+    $link_url = $_cat_link;
+}
+
 // Query 3 latest posts
-$posts = new WP_Query([
+$_query_args = [
     'posts_per_page'   => 3,
     'post_status'      => 'publish',
     'no_found_rows'    => true,
     'suppress_filters' => true,  // pokaż wpisy PL niezależnie od języka WPML
     'lang'             => 'pl',
-]);
+];
+if ($_cat_id) {
+    $_query_args['cat'] = $_cat_id;
+}
+$posts = new WP_Query($_query_args);
 
 if (!$posts->have_posts()) return;
 ?>
