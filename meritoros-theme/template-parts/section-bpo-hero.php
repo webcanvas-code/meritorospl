@@ -69,8 +69,8 @@ for ($i = 1; $i <= 4; $i++) {
                 <div class="hero-photo aspect-[4/3] lg:aspect-[5/4] rounded-3xl overflow-hidden bg-slate-100">
                     <img src="<?php echo esc_url($photo['url']); ?>" alt="<?php echo esc_attr($photo['alt'] ?? ''); ?>" class="w-full h-full object-cover" fetchpriority="high">
                 </div>
-                <div class="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 rounded-2xl bg-slate-900 px-5 py-4 shadow-2xl">
-                    <img src="<?php echo esc_url($brand_logo['url']); ?>" alt="<?php echo esc_attr($brand_logo['alt'] ?: 'Meritoros usługi biznesowe'); ?>" class="block h-12 sm:h-14 w-auto">
+                <div class="absolute left-3 bottom-3 sm:left-4 sm:bottom-4 rounded-xl bg-slate-900 px-4 py-3 shadow-xl">
+                    <img src="<?php echo esc_url($brand_logo['url']); ?>" alt="<?php echo esc_attr($brand_logo['alt'] ?: 'Meritoros usługi biznesowe'); ?>" class="block h-7 sm:h-9 w-auto">
                 </div>
             </div>
         </div>
