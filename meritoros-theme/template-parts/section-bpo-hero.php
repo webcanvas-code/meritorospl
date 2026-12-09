@@ -16,7 +16,7 @@ $_img_base  = get_template_directory_uri() . '/images/';
 $photo      = get_field('bpo_hero_photo');
 $photo      = is_array($photo) ? $photo : ['url' => $_img_base . 'bpo-hero.jpg', 'alt' => __('Spotkanie biznesowe w biurze', 'meritoros')];
 $brand_logo = get_field('bpo_hero_brand_logo');
-$brand_logo = is_array($brand_logo) ? $brand_logo : ['url' => $_img_base . 'meritoros-uslugi-biznesowe.svg', 'alt' => 'Meritoros usługi biznesowe'];
+$brand_logo = is_array($brand_logo) ? $brand_logo : ['url' => $_img_base . 'meritoros-uslugi-biznesowe-kolor.svg', 'alt' => 'Meritoros usługi biznesowe'];
 
 $_logo_defaults = [
     ['url' => $_img_base . 'streamsoft.png', 'alt' => 'Streamsoft'],
@@ -69,7 +69,7 @@ for ($i = 1; $i <= 4; $i++) {
                 <div class="hero-photo aspect-[4/3] lg:aspect-[5/4] rounded-3xl overflow-hidden bg-slate-100">
                     <img src="<?php echo esc_url($photo['url']); ?>" alt="<?php echo esc_attr($photo['alt'] ?? ''); ?>" class="w-full h-full object-cover" fetchpriority="high">
                 </div>
-                <div class="absolute left-3 bottom-3 sm:left-4 sm:bottom-4 rounded-xl bg-slate-900 px-4 py-3 shadow-xl">
+                <div class="absolute left-3 bottom-3 sm:left-4 sm:bottom-4 rounded-xl mer-ub-soft px-4 py-3 shadow-xl">
                     <img src="<?php echo esc_url($brand_logo['url']); ?>" alt="<?php echo esc_attr($brand_logo['alt'] ?: 'Meritoros usługi biznesowe'); ?>" class="block h-7 sm:h-9 w-auto">
                 </div>
             </div>
